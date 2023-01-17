@@ -14,7 +14,7 @@ extract_nth_frame：一个整数，表示从原视频中每隔 extract_nth_frame
 
 loop_n：一个整数，表示要重复渲染多少次。
 
-superimpose_alpha：一个 0~1 之间的浮点数，表示每次渲染后，原视频的改变量，该值越大，每次渲染带来的改变就越大。
+superimpose_alpha：一个 0~1 之间的浮点数，表示每次渲染后，原视频的改变量。该值越大，每次渲染带来的改变就越大。
 
 fix_seed：表示是否要使用固定的 seed。如果不勾选，每次生成后 seed 会迭代增加。
 
@@ -43,7 +43,10 @@ prompt, negative prompt, cfg scale, denoising 等等，都和原来的作用相�
 DreamBooth 模型的稳定性非常重要，请务必对训练集进行最严格的挑选，只使用一致性极高的图片（保证角色的服饰、装饰位置、色调等细节完全相同，只有视角和动作不同）。
 除了 DreamBooth ，第二重要的是 prompt ，调整好合适的 prompt 比调整其他参数有用得多。比如，如果发现角色偶尔会突然从正对观众变成背对观众，应该先试试在 negative prompt 里加上 from behind, facing away 之类的词，而不是急着调整 superimpose_alpha 。
 
-superimpose_alpha 控制每次渲染后视频的改变量。在绝大多数情况下，当调低 superimpose_alpha 时，应相应调高 loop_n 。如果 superimpose_alpha 较低而 loop_n 也较低，可能出现重影。可以打开 save_every_loop ，观察每次重复渲染后的效果，以此确定到底 loop_n 设定为多少比较好。
+superimpose_alpha 控制每次渲染后视频的改变量。在绝大多数情况下，当调低 superimpose_alpha 时，应相应调高 loop_n 。
+
+如果 superimpose_alpha 较低而 loop_n 也较低，可能出现重影。可以打开 save_every_loop ，观察每次重复渲染后的效果，以此确定到底 loop_n 设定为多少比较好。
+
 如果特别在乎重影，以 loop_n 为 5 举例，可以设定 superimpose_alpha_schedule 为 0.3 if loop_i<4 else 1 ，这样会在最后一次重复渲染时把 superimpose_alpha 替换为 1，表示完全使用新的帧，不过这往往需要搭配较低的 denoising 使用，或是设定 denoising_schedule ，实现在最后一次渲染时相应降低 denoising 。
 
 较低的 superimpose_alpha 可以增加渲染后视频与原视频的相似度（尤其是边缘的契合度）。较低的 denoising 也有类似的效果。
