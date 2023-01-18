@@ -62,7 +62,7 @@ superimpose_alpha 控制每次渲染后视频的改变量。在绝大多数情�
 增大 batch_size 和 batch_count 有时可以降低错误率，不过需要相应提高 denoising 。
 
 
-如果有重影，可以尝试：
+### 如果有重影，可以尝试：
 1. 调小 superimpose_alpha ，并相应调高 loop_n 
 
 2. 调低 batch_size 和 batch_count 
@@ -75,7 +75,7 @@ superimpose_alpha 控制每次渲染后视频的改变量。在绝大多数情�
 
 6. 在 temporal_superimpose_alpha_list 中提高当前帧的权重，比如将 0.1,0.8,0.1 改为 0.01,0.98,0.01 甚至改为 0.0,1.0,0.0
 
-闪烁严重:
+### 视频闪烁严重:
 
 可以试试修改 temporal_superimpose_alpha_list ，降低当前帧的权重，比如把 0.01,0.98,0.01 改成 0.1,0.8,0.1 。
 
@@ -89,7 +89,7 @@ superimpose_alpha 控制每次渲染后视频的改变量。在绝大多数情�
 
 有时，调低 superimpose_alpha 也能缓解闪烁的问题。
 
-关于 schedule ：
+### 关于 schedule ：
 
 如果某种现象（比如重影）只在视频的其中一段出现，可以使用 schedule 对该部分针对性的使用不同的参数。
 
@@ -97,7 +97,7 @@ schedule 也很适合用于收尾工作，可以设定在最后几次 loop 时�
 
 当然，也可以使用 schedule 来渐近的改变参数，比如 设定 denoising_schedule 为 `max(0.1, 0.4-0.02*loop_i)` 将使得每次 loop 时使用的 denoising 逐渐降低，最低为0.1。
 
-
+### denoising
  denoising 的调整思路和原本 img2img 下差不多，不过，在这里可以通过提高 loop_n 的方式来强行使用较低的 denoising ，有时会有奇效。
 
 
