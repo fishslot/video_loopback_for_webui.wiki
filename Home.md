@@ -92,7 +92,9 @@ superimpose_alpha 控制每次渲染后视频的改变量。在绝大多数情�
 关于 schedule ：
 
 如果某种现象（比如重影）只在视频的其中一段出现，可以使用 schedule 对该部分针对性的使用不同的参数。
+
 schedule 也很适合用于收尾工作，可以设定在最后几次 loop 时使用特殊的参数，以此实现一些特殊效果。
+
 当然，也可以使用 schedule 来渐近的改变参数，比如 设定 denoising_schedule 为 `max(0.1, 0.4-0.02*loop_i)` 将使得每次 loop 时使用的 denoising 逐渐降低，最低为0.1。
 
 
