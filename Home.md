@@ -2,11 +2,19 @@ Welcome to the video_loopback_for_webui wiki!
 
 ## 参数介绍
 
-input_directory：待处理图片的目录，也可以是一个视频文件。如果给定的是目录，必须保证目录中只含有图片文件，且按字典序排列。
+input_directory：待处理图片的目录，也可以是一个视频文件。如果给定的是目录，必须保证目录中只含有图片文件，且按字典序排列。如果给定的是一个视频文件，将在 output_directory 目录下保存从视频中拆分出的帧。
 
 output_directory：输出图片的目录。参数配置，合成的视频，都会保存在该目录下。
 
 output_frame_rate：一个整数，表示输出视频的帧率。
+
+use_mask：如果勾选该选项，表示要启用 inpainting 功能。注意，启用该选项进行渲染前，应该先切换到 inpainting 页面，不然有些参数没法设置。
+
+mask_directory：只有当勾选 use_mask 后会出现，填入 inpainting 使用的 mask 的目录，或是填入一张图片的路径，或是留空。当填入 mask 目录时，必须保证 input_directory 中的每张图片都在 mask_directory 中存在同名图片。当填入单张图片的路径时，所有处理都会使用该图片作为 mask 。当此处留空时，表示使用原图片的 alpha 通道作为 mask。
+
+mask_threshold：只有当勾选 use_mask 后会出现，用于控制 mask 二值化的阈值。
+
+read_prompt_from_txt：如果勾选该选项，表示将使用 input_directory 中与图片同名的 .txt 文件中的内容作为 prompt 。如果某张图片没有对应的 `.txt` 文件，将会使用用户界面中的 prompt 代替。在 `.txt` 文件中， `--neg ` 之后的内容将 negative prompt，如果文件中没有给出 negative prompt ，将使用 WebUI 界面中的 negative prompt 。
 
 max_frames：一个整数，表示要处理的图片数量。将只处理前 max_frames 帧，用于限制视频时长。
 
@@ -24,13 +32,14 @@ temporal_superimpose_alpha_list：用逗号分隔的浮点数的序列，表示�
 
 save_every_loop：如果勾选该选项，重复渲染时，每次渲染的结果会分开保存。如果不勾选该选项，仅保存最后一次渲染的结果。
 
-use_mask：如果勾选该选项，表示要启用 inpainting 功能。注意，启用该选项进行渲染前，应该先切换到 inpainting 页面，不然有些参数没法设置。
 
-各种 schedule：可以在此输入任意 python 表达式，表达式的返回值用于更新参数。可以使用 math 模块中的所有函数，还有 loop_i 和 image_i 变量，loop_i 表示当前是第几次重复渲染，image_i 表示当前渲染的是第几张图片。 loop_i 和 image_i 从 0 开始计数。
+各种 schedule：可以在此输入任意 python 表达式，表达式的返回值用于更新参数。可以使用 math 模块中的所有函数，还有 loop_i 和 image_i 变量，loop_i 表示当前是第几次重复渲染，image_i 表示当前渲染的是第几张图片。
 
 batch_size, batch_count：这个也会影响生成，每次生成一批图片后，会先全部混合成一张图片，再与当前帧进行混合，这样，每张新生成的图片都会对最终效果有影响，而且每张的影响程度都变小了。如果增大 batch_size 和 batch_count 后出现重影，应当略微调高 denoising 。
 
-prompt, negative prompt, cfg scale, denoising 等等，都和原来的作用相同。
+在 img2img 模式中，WebUI中的所有参数都会起效，包括：Prompt, Negative prompt, Sampling method, Sampling steps, Width, Height, CFG Scale, Denoising strength, seed, extra, Variation seed, Variation strength 等等。
+
+在 inpainting 模式中，Mask blur, Mask mode, Mask content, Inpaint area, Only masked padding 等参数也都会正常工作。
 
 ## 简易调参tips：
 
