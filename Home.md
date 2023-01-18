@@ -34,7 +34,7 @@ save_every_loop：如果勾选该选项，重复渲染时，每次渲染的结�
 
 各种 schedule：可以在此输入任意 python 表达式，表达式的返回值用于更新参数。可以使用 math 模块中的所有函数，还有 loop_i 和 image_i 变量。loop_i 表示当前是第几次重复渲染，image_i 表示当前渲染的是第几张图片。需要特别注意的是，当使用 temporal_superimpose_schedule 时，应当保证每次返回的列表长度相同。
 
-batch_size, batch_count：这个也会影响生成，每次生成一批图片后，会先全部混合成一张图片，再与当前帧进行混合，这样，每张新生成的图片都会对最终效果有影响，而且每张的影响程度都变小了。如果增大 batch_size 和 batch_count 后出现重影，应当略微调高 denoising 。
+batch_size, batch_count：这个也会影响生成，每次生成一批图片后，会先将这批图片全部混合成一张图片，再与当前帧进行混合，这样，每张新生成的图片都会对最终效果有影响，而且每张的影响程度都变小了，这有时可以提升稳定性。如果增大 batch_size 和 batch_count 后出现重影，应当略微调高 denoising 。
 
 在 img2img 模式中，WebUI中的所有参数都会起效，包括：Prompt, Negative prompt, Sampling method, Sampling steps, Width, Height, CFG Scale, Denoising strength, seed, extra, Variation seed, Variation strength 等等。
 
