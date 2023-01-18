@@ -32,8 +32,7 @@ temporal_superimpose_alpha_list：用逗号分隔的浮点数的序列，表示�
 
 save_every_loop：如果勾选该选项，重复渲染时，每次渲染的结果会分开保存。如果不勾选该选项，仅保存最后一次渲染的结果。
 
-
-各种 schedule：可以在此输入任意 python 表达式，表达式的返回值用于更新参数。可以使用 math 模块中的所有函数，还有 loop_i 和 image_i 变量，loop_i 表示当前是第几次重复渲染，image_i 表示当前渲染的是第几张图片。
+各种 schedule：可以在此输入任意 python 表达式，表达式的返回值用于更新参数。可以使用 math 模块中的所有函数，还有 loop_i 和 image_i 变量。loop_i 表示当前是第几次重复渲染，image_i 表示当前渲染的是第几张图片。需要特别注意的是，当使用 temporal_superimpose_schedule 时，应当保证每次返回的列表长度相同。
 
 batch_size, batch_count：这个也会影响生成，每次生成一批图片后，会先全部混合成一张图片，再与当前帧进行混合，这样，每张新生成的图片都会对最终效果有影响，而且每张的影响程度都变小了。如果增大 batch_size 和 batch_count 后出现重影，应当略微调高 denoising 。
 
@@ -70,19 +69,33 @@ superimpose_alpha 控制每次渲染后视频的改变量。在绝大多数情�
 
 3. 调低 denoising 
 
-5. 调高 denoising （是的你没看错，不过与调低 denoising 相比，这对模型有一定要求）
+4. 调高 denoising （是的你没看错，不过与调低 denoising 相比，这对模型有一定要求）
 
-4. 勾选 fix_seed 和 fix_subseed
+5. 勾选 fix_seed 和 fix_subseed
 
-闪烁严重，可以试试修改 temporal_superimpose_alpha_list 中当前帧的权重，比如把 0.01,0.98,0.01 改成 0.1,0.8,0.1 。
-一般来说混合前一帧和后一帧就够了（也就是用 3 个浮点数），但是也可以混合更多帧，比如 0.02,0.03,0.8,0.03,0.02 不过这样可能会导致重影。
-如果改大后发现残影，可以改成单边的，比如 0.1,0.9,0.0 表示只混合之前的一帧。
+6. 在 temporal_superimpose_alpha_list 中提高当前帧的权重，比如将 0.1,0.8,0.1 改为 0.01,0.98,0.01 甚至改为 0.0,1.0,0.0
+
+闪烁严重:
+
+可以试试修改 temporal_superimpose_alpha_list ，降低当前帧的权重，比如把 0.01,0.98,0.01 改成 0.1,0.8,0.1 。
+
+一般来说混合前一帧和后一帧就够了（也就是用 3 个浮点数），但是也可以混合更多帧，比如 0.02,0.03,0.8,0.03,0.02 不过这样可能会导致重影，需要慎重测试。
+
+如果降低当前帧的权重后发现伪影，可以改成单边混合，比如 0.1,0.9,0.0 表示只混合之前的一帧，而 0.02,0.05,0.93,0.0,0.0 表示混合之前的两帧。
+
 改 temporal_superimpose_alpha_list 时应当非常小心，不要一次改太多。
+
 并不强制要求temporal_superimpose_alpha_list 中所有权重相加等于 1 ，脚本会自动归一化。
 
 有时，调低 superimpose_alpha 也能缓解闪烁的问题。
 
- denoising 的调整思路和原本 img2img 下差不多，不过，这里可以通过提高 loop_n 的方式来强行使用较低的 denoising ，有时会有奇效。
+关于 schedule ：
+如果某种现象（比如重影）只在视频的其中一段出现，可以使用 schedule 对该部分针对性的使用不同的参数。
+schedule 也很适合用于收尾工作，可以设定在最后几次 loop 时使用特殊的参数，以此实现一些特殊效果。
+当然，也可以使用 schedule 来渐近的改变参数，比如 设定 denoising_schedule 为 `max(0.1, 0.4-0.02*loop_i)` 将使得每次 loop 时使用的 denoising 逐渐降低，最低为0.1。
+
+
+ denoising 的调整思路和原本 img2img 下差不多，不过，在这里可以通过提高 loop_n 的方式来强行使用较低的 denoising ，有时会有奇效。
 
 
 
