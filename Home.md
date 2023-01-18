@@ -40,7 +40,7 @@ batch_size, batch_count：这个也会影响生成，每次生成一批图片后
 
 在 inpainting 模式中，Mask blur, Mask mode, Mask content, Inpaint area, Only masked padding 等参数也都会正常工作。
 
-## 简易调参tips：
+## 简易调参tips
 
 （这里仅是作者目前的一些经验之谈，并不是必要遵守的原则）
 
@@ -51,7 +51,7 @@ batch_size, batch_count：这个也会影响生成，每次生成一批图片后
 DreamBooth 模型的稳定性非常重要，请务必对训练集进行最严格的挑选，只使用一致性极高的图片（保证角色的服饰、装饰位置、色调等细节完全相同，只有视角和动作不同）。
 除了 DreamBooth ，第二重要的是 prompt ，调整好合适的 prompt 比调整其他参数有用得多。比如，如果发现角色偶尔会突然从正对观众变成背对观众，应该先试试在 negative prompt 里加上 from behind, facing away 之类的词，而不是急着调整 superimpose_alpha 。
 
-### 如果有重影，可以尝试：
+### 如果有重影，可以尝试
 1. 调小 superimpose_alpha ，并相应调高 loop_n 
 
 2. 调低 batch_size 和 batch_count 
@@ -64,7 +64,7 @@ DreamBooth 模型的稳定性非常重要，请务必对训练集进行最严格
 
 6. 在 temporal_superimpose_alpha_list 中提高当前帧的权重，比如将 0.1,0.8,0.1 改为 0.01,0.98,0.01 甚至改为 0.0,1.0,0.0
 
-### superimpose_alpha：
+### superimpose_alpha
 
 superimpose_alpha 控制每次渲染后视频的改变量。在绝大多数情况下，当调低 superimpose_alpha 时，应相应调高 loop_n 。
 
@@ -77,7 +77,7 @@ superimpose_alpha 控制每次渲染后视频的改变量。在绝大多数情�
 增大 batch_size 和 batch_count 有时可以降低错误率，不过需要相应提高 denoising 。
 
 
-### 视频闪烁严重:
+### 视频闪烁严重
 
 可以试试修改 temporal_superimpose_alpha_list ，降低当前帧的权重，比如把 0.01,0.98,0.01 改成 0.1,0.8,0.1 。
 
@@ -91,7 +91,7 @@ superimpose_alpha 控制每次渲染后视频的改变量。在绝大多数情�
 
 有时，调低 superimpose_alpha 也能缓解闪烁的问题。
 
-### 关于 schedule：
+### 关于 schedule
 
 如果某种现象（比如重影）只在视频的其中一段出现，可以使用 schedule 对该部分针对性的使用不同的参数。
 
@@ -99,7 +99,7 @@ schedule 也很适合用于收尾工作，可以设定在最后几次 loop 时�
 
 当然，也可以使用 schedule 来渐近的改变参数，比如 设定 denoising_schedule 为 `max(0.1, 0.4-0.02*loop_i)` 将使得每次 loop 时使用的 denoising 逐渐降低，最低为0.1。
 
-### denoising：
+### denoising
  denoising 的调整思路和原本 img2img 下差不多，不过，在这里可以通过提高 loop_n 的方式来强行使用较低的 denoising ，有时会有奇效。
 
 
