@@ -14,7 +14,7 @@ mask_directory：只有当勾选 use_mask 后会出现，填入 inpainting 使�
 
 mask_threshold：只有当勾选 use_mask 后会出现，用于控制 mask 二值化的阈值。
 
-read_prompt_from_txt：如果勾选该选项，表示将使用 input_directory 中与图片同名的 `.txt` 文件中的内容作为 prompt 。如果某张图片没有对应的 `.txt` 文件，将会使用用户界面中的 prompt 代替。在 `.txt` 文件中， ` --neg ` 之后的内容将作为 negative prompt，如果文件中没有给出 negative prompt ，将使用 WebUI 界面中的 negative prompt 。
+read_prompt_from_txt：如果勾选该选项，表示将使用 input_directory 中与图片同名的 `.txt` 文件中的内容作为 prompt 。如果某张图片没有对应的 `.txt` 文件，将会使用 WebUI 界面中的 prompt 代替。在 `.txt` 文件中， ` --neg ` 之后的内容将作为 negative prompt，如果文件中没有给出 negative prompt ，将使用 WebUI 界面中的 negative prompt 。
 
 max_frames：一个整数，表示要处理的图片数量。将只处理前 max_frames 帧，用于限制视频时长。
 
