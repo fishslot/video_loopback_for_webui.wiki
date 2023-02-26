@@ -2,7 +2,7 @@ Welcome to the video_loopback_for_webui wiki!
 
 ## 参数介绍
 
-input_directory：待处理图片的目录，也可以是一个视频文件。如果给定的是目录，必须保证目录中只含有图片文件，且按字典序排列。如果给定的是一个视频文件，将在 output_directory 目录下保存从视频中拆分出的帧。
+input_directory：待处理图片的目录，也可以是一个视频文件。如果给定的是目录，图片文件将按字典序排列。如果给定的是一个视频文件，将在 output_directory 目录下保存从视频中拆分出的帧。
 
 output_directory：输出图片的目录。参数配置，合成的视频，都会保存在该目录下。
 
